@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAMSHI DIGITAL | Restaurant Websites</title>
+<style>
+:root{--bg:#0b0c10;--panel:#15171d;--gold:#e7b85c;--muted:#aeb2bd;--white:#f7f7f4;--line:#292c35;--green:#54c78a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0c10ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:19px}.logo span{color:var(--gold)}
+nav{display:flex;gap:18px;align-items:center}a{color:inherit;text-decoration:none}button,.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--gold);color:#17130a}
+.btn.secondary,button.secondary{background:#242731;color:var(--white);border:1px solid var(--line)}
+.hero{padding:78px 0 65px;background:radial-gradient(ellipse at 80% 10%,#73531d55,transparent 40%),linear-gradient(130deg,#101219,#0b0c10)}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.03;margin:15px 0;max-width:760px}
+h2{font-size:30px;margin:0 0 10px}p{color:var(--muted)}.hero p{max-width:620px;font-size:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.section{padding:58px 0}.section-head{margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px}
+.icon{font-size:27px}.card h3{margin:10px 0 4px}.card p{margin:0}
+.demo{background:#111319;border:1px solid var(--line);border-radius:18px;padding:22px}
+.demo-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid #66512a;color:var(--gold);border-radius:30px;padding:5px 10px;font-size:12px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
+.food{background:#1b1e26;border:1px solid var(--line);border-radius:13px;padding:15px}
+.food .emoji{font-size:34px}.food h3{margin:7px 0 2px}.food p{font-size:13px;min-height:38px;margin:0 0 10px}
+.food-foot{display:flex;justify-content:space-between;align-items:center}.price{font-weight:800;color:var(--gold)}
+input,select,textarea{width:100%;background:#0e1015;border:1px solid #343844;color:white;border-radius:9px;padding:11px;margin:5px 0 12px}
+label{font-size:13px;color:var(--muted)}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hidden{display:none!important}.notice{border:1px solid #67512b;background:#2b2111;color:#f2d79e;padding:12px;border-radius:10px;margin:15px 0;font-size:13px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+.cartline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}
+.small{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){nav{gap:10px}nav a:not(.btn){display:none}.grid,.menu-grid,.admin-grid{grid-template-columns:1fr}.hero{padding:55px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">VAMSHI <span>DIGITAL</span></a><nav><a href="#services">Services</a><a href="#demo">Live Demo</a><a href="#contact">Contact</a><button class="secondary" onclick="toggleAdmin()">Admin</button></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Digital solutions for restaurants</div><h1>Turn your restaurant into a smarter experience.</h1><p>Beautiful mobile-friendly menus, table QR codes and WhatsApp ordering — designed to help restaurants serve customers more easily.</p><div class="actions"><a class="btn" href="#demo">Explore live demo</a><a class="btn secondary" href="#contact">Discuss a website</a></div></div></section>
+<section class="section" id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">What we build</div><h2>Everything a restaurant needs online</h2><p>Simple tools, a professional look and a smooth customer experience.</p></div><div class="grid">
+<div class="card"><div class="icon">📱</div><h3>Digital menu</h3><p>Show food items, categories, descriptions and prices on any phone.</p></div>
+<div class="card"><div class="icon">▦</div><h3>Table QR codes</h3><p>Give each table its own menu link with the table number included.</p></div>
+<div class="card"><div class="icon">💬</div><h3>WhatsApp orders</h3><p>Customers can send their cart and table number to the restaurant.</p></div>
+<div class="card"><div class="icon">🛠️</div><h3>Menu management</h3><p>Edit items and prices in this demo admin panel.</p></div>
+<div class="card"><div class="icon">📲</div><h3>Mobile-first design</h3><p>Designed to work on phones, tablets and desktop screens.</p></div>
+<div class="card"><div class="icon">✨</div><h3>Restaurant branding</h3><p>Customize the restaurant name, contact number and menu.</p></div>
+</div></div></section>
+<section class="section" id="demo"><div class="wrap"><div class="demo">
+<div class="demo-top"><div><div class="eyebrow">Interactive sample</div><h2 id="restaurantTitle">Royal Spice</h2><p style="margin:0">A sample restaurant menu powered by VAMSHI DIGITAL.</p></div><span class="pill" id="tableBadge">TABLE 1</span></div>
+<div class="notice">DEMO ONLY: Sample restaurant and menu. Orders are not sent to a real restaurant until you configure its WhatsApp number.</div>
+<div class="row" style="margin-top:12px"><label for="tableSelect">Preview table</label><select id="tableSelect" style="width:auto;margin:0" onchange="setTable(this.value)"><option value="1">Table 1</option><option value="2">Table 2</option><option value="3">Table 3</option><option value="4">Table 4</option><option value="5">Table 5</option></select><input id="search" placeholder="Search menu..." style="max-width:240px;margin:0" oninput="renderMenu()"></div>
+<div class="menu-grid" id="menuGrid"></div>
+<div class="card" style="margin-top:18px"><div class="demo-top"><h3 style="margin:0">Your order</h3><strong id="total" class="price">₹0</strong></div><div id="cartItems"><p class="small">Your cart is empty.</p></div><div class="row" style="margin-top:12px"><button onclick="sendOrder()">Order on WhatsApp</button><button class="secondary" onclick="clearCart()">Clear cart</button></div></div>
+</div></div></section>
+<section class="section hidden" id="admin"><div class="wrap"><div class="section-head"><div class="eyebrow">Demo controls</div><h2>Restaurant admin panel</h2><p>Changes are saved in this browser only. This is a front-end demo, not a secure multi-user dashboard.</p></div><div class="admin-grid">
+<div class="card"><h3>Restaurant settings</h3><label>Restaurant name</label><input id="adminName" value="Royal Spice"><label>WhatsApp number (country code + number, digits only)</label><input id="adminPhone" placeholder="919876543210"><button onclick="saveSettings()">Save settings</button><div class="notice">Use a number only with the restaurant owner's permission. Keep this as a demo until a client approves it.</div></div>
+<div class="card"><h3>Add a menu item</h3><label>Food name</label><input id="newName" placeholder="Paneer Tikka"><label>Price (₹)</label><input id="newPrice" type="number" min="1" placeholder="180"><label>Category</label><select id="newCategory"><option>Starters</option><option>Main Course</option><option>Drinks</option><option>Desserts</option></select><button onclick="addFood()">Add item</button></div>
+</div><div class="card" style="margin-top:18px"><h3>Manage menu</h3><div id="manageList"></div><div class="row"><button class="secondary" onclick="exportMenu()">Export menu backup</button><label class="btn secondary" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importMenu(event)"></div></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Let's work together</div><h2>Need a restaurant website?</h2><p>Show this demo to a restaurant owner and discuss their menu, branding and ordering needs.</p></div><div class="card"><h3>VAMSHI DIGITAL</h3><p>Smart Websites. Smarter Restaurants.</p><p class="small">Contact details can be added here after you decide which business contact number or email to publish.</p></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 VAMSHI DIGITAL · Restaurant website demo. Not connected to a live restaurant database.</div></footer>
+<script>
+const defaultMenu=[
+{id:1,name:"Paneer Tikka",price:180,category:"Starters",emoji:"🧀",desc:"Grilled paneer with spices"},
+{id:2,name:"Chicken Biryani",price:240,category:"Main Course",emoji:"🍛",desc:"Aromatic rice with chicken"},
+{id:3,name:"Veg Biryani",price:190,category:"Main Course",emoji:"🥘",desc:"Fragrant vegetable biryani"},
+{id:4,name:"Masala Tea",price:30,category:"Drinks",emoji:"☕",desc:"Freshly brewed Indian tea"},
+{id:5,name:"Fresh Lime Soda",price:60,category:"Drinks",emoji:"🍋",desc:"Refreshing lime drink"},
+{id:6,name:"Gulab Jamun",price:70,category:"Desserts",emoji:"🍮",desc:"Classic sweet treat"}
+];
+let menu=JSON.parse(localStorage.getItem("vd_menu")||"null")||defaultMenu;
+let cart=[],table=new URLSearchParams(location.search).get("table")||"1";
+let settings=JSON.parse(localStorage.getItem("vd_settings")||'{"name":"Royal Spice","phone":""}');
+function money(n){return "₹"+Number(n).toFixed(0)}
+function setTable(v){table=String(v);document.getElementById("tableBadge").textContent="TABLE "+table;document.getElementById("tableSelect").value=table;history.replaceState({}, "", "?table="+encodeURIComponent(table))}
+function renderMenu(){let q=document.getElementById("search").value.toLowerCase();let items=menu.filter(x=>(x.name+" "+x.category).toLowerCase().includes(q));document.getElementById("menuGrid").innerHTML=items.map(x=>`<div class="food"><div class="emoji">${x.emoji||"🍽️"}</div><div class="small">${x.category}</div><h3>${esc(x.name)}</h3><p>${esc(x.desc||"Made fresh for you")}</p><div class="food-foot"><span class="price">${money(x.price)}</span><button onclick="addCart(${x.id})">Add +</button></div></div>`).join("")||"<p>No menu items found.</p>";}
+function addCart(id){let item=menu.find(x=>x.id===id);if(item)cart.push(item);renderCart()}
+function renderCart(){document.getElementById("cartItems").innerHTML=cart.length?cart.map((x,i)=>`<div class="cartline"><span>${esc(x.name)}</span><span>${money(x.price)} <button class="secondary" style="padding:3px 8px" onclick="removeCart(${i})">×</button></span></div>`).join(""):'<p class="small">Your cart is empty.</p>';document.getElementById("total").textContent=money(cart.reduce((s,x)=>s+Number(x.price),0))}
+function removeCart(i){cart.splice(i,1);renderCart()}function clearCart(){cart=[];renderCart()}
+function sendOrder(){if(!cart.length){alert("Add an item to your cart first.");return}if(!settings.phone){alert("Demo mode: add an approved restaurant WhatsApp number in Admin settings to test order sending.");return}let lines=cart.map(x=>`${x.name} - ${money(x.price)}`).join("%0A");let total=cart.reduce((s,x)=>s+Number(x.price),0);let msg=`Hello ${settings.name}, I would like to order:%0A${lines}%0A%0ATable: ${table}%0ATotal: ${money(total)}`;window.open(`https://wa.me/${settings.phone}?text=${msg}`,"_blank")}
+function toggleAdmin(){document.getElementById("admin").classList.toggle("hidden");document.getElementById("adminName").value=settings.name;document.getElementById("adminPhone").value=settings.phone;renderManage();document.getElementById("admin").scrollIntoView({behavior:"smooth"})}
+function saveSettings(){settings={name:document.getElementById("adminName").value.trim()||"Restaurant",phone:document.getElementById("adminPhone").value.replace(/\D/g,"")};localStorage.setItem("vd_settings",JSON.stringify(settings));document.getElementById("restaurantTitle").textContent=settings.name;alert("Saved in this browser.");}
+function addFood(){let name=document.getElementById("newName").value.trim(),price=Number(document.getElementById("newPrice").value),category=document.getElementById("newCategory").value;if(!name||price<=0){alert("Enter a food name and a valid price.");return}menu.push({id:Date.now(),name,price,category,emoji:"🍽️",desc:"Freshly prepared"});saveMenu();document.getElementById("newName").value="";document.getElementById("newPrice").value="";renderManage()}
+function deleteFood(id){menu=menu.filter(x=>x.id!==id);saveMenu();renderManage()}
+function editFood(id){let x=menu.find(i=>i.id===id);let name=prompt("Food name",x.name);if(name===null)return;let price=prompt("Price in rupees",x.price);if(price===null)return;if(!name.trim()||Number(price)<=0){alert("Invalid details.");return}x.name=name.trim();x.price=Number(price);saveMenu();renderManage()}
+function renderManage(){document.getElementById("manageList").innerHTML=menu.map(x=>`<div class="cartline"><span>${esc(x.name)} · ${money(x.price)} <span class="small">(${esc(x.category)})</span></span><span><button class="secondary" onclick="editFood(${x.id})">Edit</button> <button class="secondary" onclick="deleteFood(${x.id})">Delete</button></span></div>`).join("")}
+function saveMenu(){localStorage.setItem("vd_menu",JSON.stringify(menu));renderMenu()}
+function exportMenu(){let a=document.createElement("a"),b=new Blob([JSON.stringify({menu,settings},null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download="vamshi-digital-menu-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importMenu(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.menu))throw Error();menu=d.menu;settings=d.settings||settings;saveMenu();localStorage.setItem("vd_settings",JSON.stringify(settings));renderManage();alert("Backup imported.")}catch{alert("That file is not a valid menu backup.")}};r.readAsText(f)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("restaurantTitle").textContent=settings.name;document.getElementById("adminName").value=settings.name;document.getElementById("adminPhone").value=settings.phone;setTable(table);renderMenu();renderCart();
+</script>
+</body></html>
