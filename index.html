@@ -1,95 +1,109 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VAMSHI DIGITAL | Restaurant Websites</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vamshi Digital | Restaurant QR Ordering</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{--bg:#0b0c10;--panel:#15171d;--gold:#e7b85c;--muted:#aeb2bd;--white:#f7f7f4;--line:#292c35;--green:#54c78a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0b0c10ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-weight:900;letter-spacing:1.5px;font-size:19px}.logo span{color:var(--gold)}
-nav{display:flex;gap:18px;align-items:center}a{color:inherit;text-decoration:none}button,.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--gold);color:#17130a}
-.btn.secondary,button.secondary{background:#242731;color:var(--white);border:1px solid var(--line)}
-.hero{padding:78px 0 65px;background:radial-gradient(ellipse at 80% 10%,#73531d55,transparent 40%),linear-gradient(130deg,#101219,#0b0c10)}
-.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(38px,7vw,68px);line-height:1.03;margin:15px 0;max-width:760px}
-h2{font-size:30px;margin:0 0 10px}p{color:var(--muted)}.hero p{max-width:620px;font-size:18px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.section{padding:58px 0}.section-head{margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px}
-.icon{font-size:27px}.card h3{margin:10px 0 4px}.card p{margin:0}
-.demo{background:#111319;border:1px solid var(--line);border-radius:18px;padding:22px}
-.demo-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.pill{border:1px solid #66512a;color:var(--gold);border-radius:30px;padding:5px 10px;font-size:12px}
-.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
-.food{background:#1b1e26;border:1px solid var(--line);border-radius:13px;padding:15px}
-.food .emoji{font-size:34px}.food h3{margin:7px 0 2px}.food p{font-size:13px;min-height:38px;margin:0 0 10px}
-.food-foot{display:flex;justify-content:space-between;align-items:center}.price{font-weight:800;color:var(--gold)}
-input,select,textarea{width:100%;background:#0e1015;border:1px solid #343844;color:white;border-radius:9px;padding:11px;margin:5px 0 12px}
-label{font-size:13px;color:var(--muted)}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.hidden{display:none!important}.notice{border:1px solid #67512b;background:#2b2111;color:#f2d79e;padding:12px;border-radius:10px;margin:15px 0;font-size:13px}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
-.cartline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}
-.small{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-@media(max-width:760px){nav{gap:10px}nav a:not(.btn){display:none}.grid,.menu-grid,.admin-grid{grid-template-columns:1fr}.hero{padding:55px 0}}
+:root{--brand:#a83232;--ink:#202124;--muted:#666;--bg:#f5f6f8;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:var(--brand);color:white;padding:18px 15px;text-align:center}header h1{margin:0 0 6px;font-size:24px}header p{margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;background:#fff;position:sticky;top:0;z-index:2;box-shadow:0 2px 6px #0001}
+button,.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--brand);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#555}button.light{background:#eee;color:#222}button.danger{background:#b3261e}
+main{max-width:1050px;margin:18px auto;padding:0 12px}.panel{background:var(--card);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0000000b}
+h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:7px;margin:5px 0 12px;font:inherit}
+label{font-weight:bold;font-size:13px}.item{border:1px solid #eee;border-radius:10px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item strong{display:block;margin-bottom:5px}.price{font-weight:bold;color:var(--brand)}.qty{display:flex;align-items:center;gap:7px}.qty button{padding:6px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}
+.qrbox{display:inline-block;text-align:center;background:#fff;border:1px solid #eee;padding:10px;margin:7px;border-radius:8px}
+.badge{display:inline-block;background:#eee;border-radius:20px;padding:4px 9px;font-size:12px}
+.success{color:#137333;font-weight:bold}.warn{background:#fff5d8;padding:10px;border-radius:8px;color:#674d00;font-size:13px}
+.order{border:1px solid #ddd;border-radius:9px;padding:12px;margin:8px 0}
+footer{text-align:center;padding:20px;color:#777;font-size:12px}
+@media(max-width:520px){nav button{flex:1 1 40%}.item{align-items:flex-start}.row>*{min-width:100%}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#">VAMSHI <span>DIGITAL</span></a><nav><a href="#services">Services</a><a href="#demo">Live Demo</a><a href="#contact">Contact</a><button class="secondary" onclick="toggleAdmin()">Admin</button></nav></div></header>
+<header><h1 id="brandTitle">VAMSHI DIGITAL</h1><p id="brandTagline">Digital solutions for restaurants</p></header>
+<nav>
+<button onclick="show('home')">Home / QR Codes</button><button onclick="show('customer')">Customer Menu</button>
+<button onclick="show('kitchen')">Kitchen</button><button onclick="show('owner')">Owner Dashboard</button><button onclick="show('editor')">Website Editor</button>
+</nav>
 <main>
-<section class="hero"><div class="wrap"><div class="eyebrow">Digital solutions for restaurants</div><h1>Turn your restaurant into a smarter experience.</h1><p>Beautiful mobile-friendly menus, table QR codes and WhatsApp ordering — designed to help restaurants serve customers more easily.</p><div class="actions"><a class="btn" href="#demo">Explore live demo</a><a class="btn secondary" href="#contact">Discuss a website</a></div></div></section>
-<section class="section" id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">What we build</div><h2>Everything a restaurant needs online</h2><p>Simple tools, a professional look and a smooth customer experience.</p></div><div class="grid">
-<div class="card"><div class="icon">📱</div><h3>Digital menu</h3><p>Show food items, categories, descriptions and prices on any phone.</p></div>
-<div class="card"><div class="icon">▦</div><h3>Table QR codes</h3><p>Give each table its own menu link with the table number included.</p></div>
-<div class="card"><div class="icon">💬</div><h3>WhatsApp orders</h3><p>Customers can send their cart and table number to the restaurant.</p></div>
-<div class="card"><div class="icon">🛠️</div><h3>Menu management</h3><p>Edit items and prices in this demo admin panel.</p></div>
-<div class="card"><div class="icon">📲</div><h3>Mobile-first design</h3><p>Designed to work on phones, tablets and desktop screens.</p></div>
-<div class="card"><div class="icon">✨</div><h3>Restaurant branding</h3><p>Customize the restaurant name, contact number and menu.</p></div>
-</div></div></section>
-<section class="section" id="demo"><div class="wrap"><div class="demo">
-<div class="demo-top"><div><div class="eyebrow">Interactive sample</div><h2 id="restaurantTitle">Royal Spice</h2><p style="margin:0">A sample restaurant menu powered by VAMSHI DIGITAL.</p></div><span class="pill" id="tableBadge">TABLE 1</span></div>
-<div class="notice">DEMO ONLY: Sample restaurant and menu. Orders are not sent to a real restaurant until you configure its WhatsApp number.</div>
-<div class="row" style="margin-top:12px"><label for="tableSelect">Preview table</label><select id="tableSelect" style="width:auto;margin:0" onchange="setTable(this.value)"><option value="1">Table 1</option><option value="2">Table 2</option><option value="3">Table 3</option><option value="4">Table 4</option><option value="5">Table 5</option></select><input id="search" placeholder="Search menu..." style="max-width:240px;margin:0" oninput="renderMenu()"></div>
-<div class="menu-grid" id="menuGrid"></div>
-<div class="card" style="margin-top:18px"><div class="demo-top"><h3 style="margin:0">Your order</h3><strong id="total" class="price">₹0</strong></div><div id="cartItems"><p class="small">Your cart is empty.</p></div><div class="row" style="margin-top:12px"><button onclick="sendOrder()">Order on WhatsApp</button><button class="secondary" onclick="clearCart()">Clear cart</button></div></div>
-</div></div></section>
-<section class="section hidden" id="admin"><div class="wrap"><div class="section-head"><div class="eyebrow">Demo controls</div><h2>Restaurant admin panel</h2><p>Changes are saved in this browser only. This is a front-end demo, not a secure multi-user dashboard.</p></div><div class="admin-grid">
-<div class="card"><h3>Restaurant settings</h3><label>Restaurant name</label><input id="adminName" value="Royal Spice"><label>WhatsApp number (country code + number, digits only)</label><input id="adminPhone" placeholder="919876543210"><button onclick="saveSettings()">Save settings</button><div class="notice">Use a number only with the restaurant owner's permission. Keep this as a demo until a client approves it.</div></div>
-<div class="card"><h3>Add a menu item</h3><label>Food name</label><input id="newName" placeholder="Paneer Tikka"><label>Price (₹)</label><input id="newPrice" type="number" min="1" placeholder="180"><label>Category</label><select id="newCategory"><option>Starters</option><option>Main Course</option><option>Drinks</option><option>Desserts</option></select><button onclick="addFood()">Add item</button></div>
-</div><div class="card" style="margin-top:18px"><h3>Manage menu</h3><div id="manageList"></div><div class="row"><button class="secondary" onclick="exportMenu()">Export menu backup</button><label class="btn secondary" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importMenu(event)"></div></div></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Let's work together</div><h2>Need a restaurant website?</h2><p>Show this demo to a restaurant owner and discuss their menu, branding and ordering needs.</p></div><div class="card"><h3>VAMSHI DIGITAL</h3><p>Smart Websites. Smarter Restaurants.</p><p class="small">Contact details can be added here after you decide which business contact number or email to publish.</p></div></div></section>
+<section id="home" class="panel">
+<h2>Restaurant table QR codes</h2><p class="muted">Publish this page first. Each QR opens the customer menu with its table number.</p>
+<div class="row"><label>Number of tables<input id="tableCount" type="number" min="1" max="100" value="20"></label><button onclick="renderQrs()">Update QR codes</button></div>
+<div id="qrs"></div>
+</section>
+
+<section id="customer" class="hidden">
+<div class="panel"><h2 id="customerHeading">Menu</h2><p class="muted">Table <strong id="tableLabel">1</strong></p>
+<div class="row"><label>Choose table<select id="tablePicker" onchange="setTable(this.value)"></select></label><label>Search menu<input id="searchMenu" placeholder="Search food or drinks" oninput="renderMenu()"></label></div>
+<div id="menuItems" class="grid"></div></div>
+<div class="panel"><h2>Your order</h2><div id="cartItems">Your cart is empty.</div><p><strong>Total: ₹<span id="cartTotal">0</span></strong></p>
+<div class="row"><button onclick="placeOrder('paylater')">Place order (pay at counter)</button><button class="secondary" onclick="placeOrder('upi')">Pay by UPI</button></div>
+<div id="paymentBox" class="hidden panel"><h2>UPI payment</h2><p id="upiAmount"></p><div id="upiQr"></div><p class="muted" id="upiText"></p><button onclick="openUpi()">Open UPI app</button><button class="secondary" onclick="confirmUpiOrder()">I have paid — send order</button></div>
+<div id="customerMessage"></div></div>
+</section>
+
+<section id="kitchen" class="panel hidden"><h2>Kitchen order board</h2><p class="muted">Orders are stored on this device/browser only in this demo.</p><div id="kitchenOrders"></div></section>
+
+<section id="owner" class="panel hidden"><h2>Owner dashboard</h2><div class="grid"><div class="panel"><span class="muted">Total orders</span><h2 id="orderCount">0</h2></div><div class="panel"><span class="muted">Recorded sales</span><h2>₹<span id="salesTotal">0</span></h2></div></div><h3>Recent orders</h3><div id="ownerOrders"></div></section>
+
+<section id="editor" class="panel hidden">
+<h2>Website editor</h2><p class="warn">Changes are saved only in this browser. This standalone demo does not sync settings or orders between the customer's phone and the restaurant's phone. A live multi-device system needs a database and secure backend.</p>
+<div class="grid">
+<div><label>Restaurant name<input id="editName"></label><label>Tagline<input id="editTagline"></label><label>Brand colour<input id="editColor" type="color"></label><label>Number of tables<input id="editTables" type="number" min="1" max="100"></label></div>
+<div><label>Owner WhatsApp number (with country code)<input id="ownerPhone" placeholder="91XXXXXXXXXX"></label><label>Staff WhatsApp number<input id="staffPhone" placeholder="91XXXXXXXXXX"></label><label>UPI ID<input id="upiId" placeholder="name@bank"></label><label>UPI payee name<input id="upiName" placeholder="Restaurant name"></label><label>Wi-Fi name (optional)<input id="wifiName"></label><label>Wi-Fi password (optional)<input id="wifiPass"></label></div>
+</div>
+<h3>Add or update menu item</h3><div class="grid"><label>Item name<input id="itemName"></label><label>Category<input id="itemCategory" placeholder="Meals / Snacks / Drinks"></label><label>Price (₹)<input id="itemPrice" type="number" min="0"></label></div>
+<div class="row"><button onclick="addMenuItem()">Save menu item</button><button class="light" onclick="resetEditor()">Reload saved settings</button></div>
+<h3>Current menu items</h3><div id="editMenuList"></div>
+</section>
 </main>
-<footer><div class="wrap">© 2026 VAMSHI DIGITAL · Restaurant website demo. Not connected to a live restaurant database.</div></footer>
+<footer>VAMSHI DIGITAL · Restaurant QR ordering demo</footer>
+
 <script>
-const defaultMenu=[
-{id:1,name:"Paneer Tikka",price:180,category:"Starters",emoji:"🧀",desc:"Grilled paneer with spices"},
-{id:2,name:"Chicken Biryani",price:240,category:"Main Course",emoji:"🍛",desc:"Aromatic rice with chicken"},
-{id:3,name:"Veg Biryani",price:190,category:"Main Course",emoji:"🥘",desc:"Fragrant vegetable biryani"},
-{id:4,name:"Masala Tea",price:30,category:"Drinks",emoji:"☕",desc:"Freshly brewed Indian tea"},
-{id:5,name:"Fresh Lime Soda",price:60,category:"Drinks",emoji:"🍋",desc:"Refreshing lime drink"},
-{id:6,name:"Gulab Jamun",price:70,category:"Desserts",emoji:"🍮",desc:"Classic sweet treat"}
+const defaults=[
+{id:1,name:"Veg Meals",category:"Meals",price:120,available:true},
+{id:2,name:"Chicken Biryani",category:"Meals",price:180,available:true},
+{id:3,name:"Paneer Curry",category:"Meals",price:150,available:true},
+{id:4,name:"Veg Fried Rice",category:"Meals",price:110,available:true},
+{id:5,name:"Samosa",category:"Snacks",price:25,available:true},
+{id:6,name:"Tea",category:"Drinks",price:15,available:true},
+{id:7,name:"Fresh Lime Soda",category:"Drinks",price:40,available:true}
 ];
-let menu=JSON.parse(localStorage.getItem("vd_menu")||"null")||defaultMenu;
-let cart=[],table=new URLSearchParams(location.search).get("table")||"1";
-let settings=JSON.parse(localStorage.getItem("vd_settings")||'{"name":"Royal Spice","phone":""}');
-function money(n){return "₹"+Number(n).toFixed(0)}
-function setTable(v){table=String(v);document.getElementById("tableBadge").textContent="TABLE "+table;document.getElementById("tableSelect").value=table;history.replaceState({}, "", "?table="+encodeURIComponent(table))}
-function renderMenu(){let q=document.getElementById("search").value.toLowerCase();let items=menu.filter(x=>(x.name+" "+x.category).toLowerCase().includes(q));document.getElementById("menuGrid").innerHTML=items.map(x=>`<div class="food"><div class="emoji">${x.emoji||"🍽️"}</div><div class="small">${x.category}</div><h3>${esc(x.name)}</h3><p>${esc(x.desc||"Made fresh for you")}</p><div class="food-foot"><span class="price">${money(x.price)}</span><button onclick="addCart(${x.id})">Add +</button></div></div>`).join("")||"<p>No menu items found.</p>";}
-function addCart(id){let item=menu.find(x=>x.id===id);if(item)cart.push(item);renderCart()}
-function renderCart(){document.getElementById("cartItems").innerHTML=cart.length?cart.map((x,i)=>`<div class="cartline"><span>${esc(x.name)}</span><span>${money(x.price)} <button class="secondary" style="padding:3px 8px" onclick="removeCart(${i})">×</button></span></div>`).join(""):'<p class="small">Your cart is empty.</p>';document.getElementById("total").textContent=money(cart.reduce((s,x)=>s+Number(x.price),0))}
-function removeCart(i){cart.splice(i,1);renderCart()}function clearCart(){cart=[];renderCart()}
-function sendOrder(){if(!cart.length){alert("Add an item to your cart first.");return}if(!settings.phone){alert("Demo mode: add an approved restaurant WhatsApp number in Admin settings to test order sending.");return}let lines=cart.map(x=>`${x.name} - ${money(x.price)}`).join("%0A");let total=cart.reduce((s,x)=>s+Number(x.price),0);let msg=`Hello ${settings.name}, I would like to order:%0A${lines}%0A%0ATable: ${table}%0ATotal: ${money(total)}`;window.open(`https://wa.me/${settings.phone}?text=${msg}`,"_blank")}
-function toggleAdmin(){document.getElementById("admin").classList.toggle("hidden");document.getElementById("adminName").value=settings.name;document.getElementById("adminPhone").value=settings.phone;renderManage();document.getElementById("admin").scrollIntoView({behavior:"smooth"})}
-function saveSettings(){settings={name:document.getElementById("adminName").value.trim()||"Restaurant",phone:document.getElementById("adminPhone").value.replace(/\D/g,"")};localStorage.setItem("vd_settings",JSON.stringify(settings));document.getElementById("restaurantTitle").textContent=settings.name;alert("Saved in this browser.");}
-function addFood(){let name=document.getElementById("newName").value.trim(),price=Number(document.getElementById("newPrice").value),category=document.getElementById("newCategory").value;if(!name||price<=0){alert("Enter a food name and a valid price.");return}menu.push({id:Date.now(),name,price,category,emoji:"🍽️",desc:"Freshly prepared"});saveMenu();document.getElementById("newName").value="";document.getElementById("newPrice").value="";renderManage()}
-function deleteFood(id){menu=menu.filter(x=>x.id!==id);saveMenu();renderManage()}
-function editFood(id){let x=menu.find(i=>i.id===id);let name=prompt("Food name",x.name);if(name===null)return;let price=prompt("Price in rupees",x.price);if(price===null)return;if(!name.trim()||Number(price)<=0){alert("Invalid details.");return}x.name=name.trim();x.price=Number(price);saveMenu();renderManage()}
-function renderManage(){document.getElementById("manageList").innerHTML=menu.map(x=>`<div class="cartline"><span>${esc(x.name)} · ${money(x.price)} <span class="small">(${esc(x.category)})</span></span><span><button class="secondary" onclick="editFood(${x.id})">Edit</button> <button class="secondary" onclick="deleteFood(${x.id})">Delete</button></span></div>`).join("")}
-function saveMenu(){localStorage.setItem("vd_menu",JSON.stringify(menu));renderMenu()}
-function exportMenu(){let a=document.createElement("a"),b=new Blob([JSON.stringify({menu,settings},null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download="vamshi-digital-menu-backup.json";a.click();URL.revokeObjectURL(a.href)}
-function importMenu(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.menu))throw Error();menu=d.menu;settings=d.settings||settings;saveMenu();localStorage.setItem("vd_settings",JSON.stringify(settings));renderManage();alert("Backup imported.")}catch{alert("That file is not a valid menu backup.")}};r.readAsText(f)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.getElementById("restaurantTitle").textContent=settings.name;document.getElementById("adminName").value=settings.name;document.getElementById("adminPhone").value=settings.phone;setTable(table);renderMenu();renderCart();
+function load(key,fallback){try{return JSON.parse(localStorage.getItem("vd_"+key))??fallback}catch(e){return fallback}}
+function save(key,value){localStorage.setItem("vd_"+key,JSON.stringify(value))}
+let settings=load("settings",{name:"VAMSHI DIGITAL",tagline:"Digital solutions for restaurants",color:"#a83232",tables:20,owner:"",staff:"",upi:"",payee:"",wifi:"",wifiPass:""});
+let menu=load("menu",defaults),orders=load("orders",[]),cart={},table=1,pendingOrder=null,editingId=null;
+function show(id){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(id==="kitchen")renderKitchen();if(id==="owner")renderOwner();if(id==="editor")fillEditor();if(id==="customer")renderMenu();if(id==="home")renderQrs();window.scrollTo(0,0)}
+function applySettings(){document.documentElement.style.setProperty("--brand",settings.color||"#a83232");document.getElementById("brandTitle").textContent=settings.name;document.getElementById("brandTagline").textContent=settings.tagline;document.title=settings.name+" | QR Ordering";document.getElementById("customerHeading").textContent=settings.name+" Menu"}
+function setTable(v){table=Math.max(1,Number(v)||1);document.getElementById("tableLabel").textContent=table;document.getElementById("tablePicker").value=table;history.replaceState(null,"",location.pathname+location.search+"#table-"+table)}
+function initTablePicker(){let s=document.getElementById("tablePicker");s.innerHTML="";for(let i=1;i<=Number(settings.tables);i++)s.add(new Option("Table "+i,i));let match=location.hash.match(/table-(\d+)/);setTable(match?Math.min(Number(match[1]),Number(settings.tables)):1)}
+function renderQrs(){let count=Math.min(100,Math.max(1,Number(document.getElementById("tableCount").value)||settings.tables));document.getElementById("tableCount").value=count;let box=document.getElementById("qrs");box.innerHTML="";for(let i=1;i<=count;i++){let d=document.createElement("div");d.className="qrbox";d.innerHTML='<div><b>TABLE '+i+'</b></div><div id="qr'+i+'"></div><small>Scan to order</small>';box.appendChild(d);let url=location.href.split("#")[0]+"#table-"+i;if(window.QRCode)new QRCode(d.querySelector("#qr"+i),{text:url,width:115,height:115});else d.querySelector("#qr"+i).textContent=url}}
+function renderMenu(){let q=(document.getElementById("searchMenu")?.value||"").toLowerCase();let box=document.getElementById("menuItems");box.innerHTML="";menu.filter(m=>m.available&&(m.name+" "+m.category).toLowerCase().includes(q)).forEach(m=>{let d=document.createElement("div");d.className="item";d.innerHTML='<div><strong></strong><span class="muted"></span><div class="price"></div></div><div class="qty"><button aria-label="Add">+</button></div>';d.querySelector("strong").textContent=m.name;d.querySelector(".muted").textContent=m.category;d.querySelector(".price").textContent="₹"+m.price;d.querySelector("button").onclick=()=>{cart[m.id]=(cart[m.id]||0)+1;renderCart()};box.appendChild(d)});if(!box.children.length)box.textContent="No available items found."}
+function renderCart(){let box=document.getElementById("cartItems");box.innerHTML="";let total=0;Object.entries(cart).forEach(([id,qty])=>{let m=menu.find(x=>x.id==id);if(!m)return;total+=m.price*qty;let p=document.createElement("p");p.textContent=m.name+" × "+qty+" — ₹"+m.price*qty;box.appendChild(p)});if(!box.children.length)box.textContent="Your cart is empty.";document.getElementById("cartTotal").textContent=total}
+function totalCart(){return Object.entries(cart).reduce((s,[id,q])=>{let m=menu.find(x=>x.id==id);return s+(m?m.price*q:0)},0)}
+function orderMessage(o){return "New restaurant order%0ATable: "+o.table+"%0A"+o.items.map(x=>x.name+" x "+x.qty).join("%0A")+"%0ATotal: Rs "+o.total+"%0APayment: "+o.payment}
+function notifyWhatsApp(o){let msg=orderMessage(o);[settings.owner,settings.staff].filter(Boolean).forEach((n,i)=>{let phone=n.replace(/\D/g,"");if(phone)window.open("https://wa.me/"+phone+"?text="+msg,"_blank")})}
+function makeOrder(payment){if(!Object.keys(cart).length){alert("Please add items to your cart.");return null}let o={id:Date.now(),table,status:"Received",payment,paymentStatus:payment==="UPI"?"Unverified":"Pay at counter",items:Object.entries(cart).map(([id,q])=>{let m=menu.find(x=>x.id==id);return{name:m.name,qty:q,price:m.price}}),total:totalCart(),time:Date.now()};return o}
+function placeOrder(method){let o=makeOrder(method==="upi"?"UPI":"Pay at counter");if(!o)return;if(method==="upi"){pendingOrder=o;showPayment(o);return}orders.unshift(o);save("orders",orders);notifyWhatsApp(o);cart={};renderCart();document.getElementById("customerMessage").innerHTML='<p class="success">Order placed. The restaurant has been notified (if WhatsApp numbers are configured).</p>';renderKitchen()}
+function upiUri(o){let p=new URLSearchParams({pa:settings.upi,pn:settings.payee||settings.name,am:o.total.toFixed(2),cu:"INR",tn:"Table "+o.table+" order"});return "upi://pay?"+p.toString()}
+function showPayment(o){if(!settings.upi){alert("Please ask the restaurant to configure its UPI ID.");pendingOrder=null;return}document.getElementById("paymentBox").classList.remove("hidden");document.getElementById("upiAmount").textContent="Amount to pay: ₹"+o.total;document.getElementById("upiText").textContent="Pay to "+(settings.payee||settings.name)+" · "+settings.upi+". Payment is not automatically verified.";let qr=document.getElementById("upiQr");qr.innerHTML="";if(window.QRCode)new QRCode(qr,{text:upiUri(o),width:180,height:180});else qr.textContent="QR library unavailable. Use Open UPI app.";document.getElementById("customerMessage").textContent="After completing payment, tap “I have paid — send order”."}
+function openUpi(){if(pendingOrder)location.href=upiUri(pendingOrder)}
+function confirmUpiOrder(){if(!pendingOrder)return;pendingOrder.paymentStatus="Customer marked paid — verify manually";orders.unshift(pendingOrder);save("orders",orders);notifyWhatsApp(pendingOrder);pendingOrder=null;cart={};renderCart();document.getElementById("paymentBox").classList.add("hidden");document.getElementById("customerMessage").innerHTML='<p class="success">Order sent. Restaurant staff must verify the UPI payment in their payment app.</p>';renderKitchen()}
+function renderKitchen(){let box=document.getElementById("kitchenOrders");box.innerHTML="";if(!orders.length){box.textContent="No orders yet.";return}orders.forEach(o=>{let d=document.createElement("div");d.className="order";let title=document.createElement("b");title.textContent="Table "+o.table+" · "+o.status+" · ₹"+o.total;d.appendChild(title);let p=document.createElement("p");p.textContent=o.items.map(x=>x.name+" × "+x.qty).join(", ")+" | "+o.paymentStatus;d.appendChild(p);["Received","Preparing","Ready"].forEach(st=>{let b=document.createElement("button");b.className="light";b.style.margin="3px";b.textContent=st;b.onclick=()=>{o.status=st;save("orders",orders);renderKitchen();renderOwner()};d.appendChild(b)});box.appendChild(d)})}
+function renderOwner(){document.getElementById("orderCount").textContent=orders.length;document.getElementById("salesTotal").textContent=orders.reduce((s,o)=>s+o.total,0);let box=document.getElementById("ownerOrders");box.innerHTML="";orders.slice(0,12).forEach(o=>{let p=document.createElement("p");p.textContent="Table "+o.table+" — ₹"+o.total+" — "+o.paymentStatus;box.appendChild(p)})}
+function fillEditor(){let map={editName:settings.name,editTagline:settings.tagline,editColor:settings.color,editTables:settings.tables,ownerPhone:settings.owner,staffPhone:settings.staff,upiId:settings.upi,upiName:settings.payee,wifiName:settings.wifi,wifiPass:settings.wifiPass};Object.entries(map).forEach(([id,v])=>document.getElementById(id).value=v??"");renderEditMenu()}
+function saveSettings(){settings={name:document.getElementById("editName").value.trim()||"Restaurant",tagline:document.getElementById("editTagline").value.trim(),color:document.getElementById("editColor").value,tables:Math.min(100,Math.max(1,Number(document.getElementById("editTables").value)||20)),owner:document.getElementById("ownerPhone").value.trim(),staff:document.getElementById("staffPhone").value.trim(),upi:document.getElementById("upiId").value.trim(),payee:document.getElementById("upiName").value.trim(),wifi:document.getElementById("wifiName").value.trim(),wifiPass:document.getElementById("wifiPass").value};save("settings",settings);applySettings();initTablePicker();document.getElementById("tableCount").value=settings.tables;alert("Settings saved in this browser.");renderQrs()}
+function addMenuItem(){let name=document.getElementById("itemName").value.trim(),category=document.getElementById("itemCategory").value.trim()||"Other",price=Number(document.getElementById("itemPrice").value);if(!name||!Number.isFinite(price)||price<0){alert("Enter an item name and valid price.");return}if(editingId!==null){let m=menu.find(x=>x.id===editingId);if(m)Object.assign(m,{name,category,price})}else menu.push({id:Date.now(),name,category,price,available:true});save("menu",menu);editingId=null;["itemName","itemCategory","itemPrice"].forEach(id=>document.getElementById(id).value="");renderEditMenu();renderMenu()}
+function renderEditMenu(){let box=document.getElementById("editMenuList");box.innerHTML="";menu.forEach(m=>{let d=document.createElement("div");d.className="item";let t=document.createElement("span");t.textContent=m.name+" · "+m.category+" · ₹"+m.price+(m.available?"":" · SOLD OUT");let edit=document.createElement("button");edit.className="light";edit.textContent="Edit";edit.onclick=()=>{editingId=m.id;document.getElementById("itemName").value=m.name;document.getElementById("itemCategory").value=m.category;document.getElementById("itemPrice").value=m.price};let toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=m.available?"Mark sold out":"Make available";toggle.onclick=()=>{m.available=!m.available;save("menu",menu);renderEditMenu();renderMenu()};let del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>{if(confirm("Delete "+m.name+"?")){menu=menu.filter(x=>x.id!==m.id);save("menu",menu);renderEditMenu();renderMenu()}};d.append(t,edit,toggle,del);box.appendChild(d)})}
+function resetEditor(){fillEditor()}
+applySettings();document.getElementById("tableCount").value=settings.tables;initTablePicker();renderQrs();renderMenu();renderCart();if(location.hash.startsWith("#table-"))show("customer");
 </script>
-</body></html>
+</body>
+</html>
